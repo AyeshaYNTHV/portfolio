@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayesha Arshad | Software Engineer Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --tea-pink: #d4a5a5;
+            --light-tea: #e8c4c4;
+            --golden: #d4af37;
+            --silver: #c0c0c0;
+            --light-silver: #e8e8e8;
+            --dark-bg: #1a1a1a;
+            --text-light: #f5f5f5;
+            --accent-gold: #f4d03f;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #2a2a2a 100%);
+            color: var(--text-light);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            border-bottom: 2px solid var(--golden);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--golden), var(--tea-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 2px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: var(--golden);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--golden), var(--tea-pink));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6rem 4rem;
+            position: relative;
+            overflow: hidden;
+            margin-top: 60px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(212, 165, 165, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .antigravity-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--golden), var(--tea-pink), var(--silver));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--light-tea);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero .description {
+            font-size: 1.1rem;
+            color: var(--light-silver);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn {
+            padding: 0.9rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--golden), var(--accent-gold));
+            color: var(--dark-bg);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--golden);
+            border: 2px solid var(--golden);
+        }
+
+        .btn-secondary:hover {
+            background: var(--golden);
+            color: var(--dark-bg);
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .image-wrapper {
+            position: relative;
+            width: 350px;
+            height: 450px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+            border: 3px solid var(--golden);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            animation: shimmer 3s infinite;
+            z-index: 10;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes floatDown {
+            0% { 
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            100% { 
+                opacity: 1;
+                transform: translateY(0px);
+            }
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+        }
+
+        /* About Section */
+        .about {
+            min-height: 100vh;
+            padding: 6rem 4rem;
+            position: relative;
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.8), rgba(42, 42, 42, 0.8));
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, var(--golden), var(--tea-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            animation: floatDown 0.8s ease forwards;
+        }
+
+        .about-text:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .about-text h3 {
+            font-size: 1.5rem;
+            color: var(--golden);
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--light-silver);
+            margin-bottom: 1.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .info-item {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--golden);
+            transition: all 0.3s ease;
+            animation: floatDown 0.8s ease forwards;
+        }
+
+        .info-item:nth-child(1) { animation-delay: 0.1s; }
+        .info-item:nth-child(2) { animation-delay: 0.2s; }
+        .info-item:nth-child(3) { animation-delay: 0.3s; }
+        .info-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .info-item:hover {
+            background: rgba(212, 175, 55, 0.15);
+            transform: translateX(5px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+        }
+
+        .info-item strong {
+            color: var(--golden);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Skills Section */
+        .skills {
+            min-height: 100vh;
+            padding: 6rem 4rem;
+            background: linear-gradient(135deg, rgba(42, 42, 42, 0.8), rgba(26, 26, 26, 0.8));
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, rgba(212, 165, 165, 0.1), rgba(212, 175, 55, 0.1));
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid var(--golden);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: floatDown 0.8s ease forwards;
+        }
+
+        .skill-card:nth-child(1) { animation-delay: 0.1s; }
+        .skill-card:nth-child(2) { animation-delay: 0.2s; }
+        .skill-card:nth-child(3) { animation-delay: 0.3s; }
+        .skill-card:nth-child(4) { animation-delay: 0.4s; }
+        .skill-card:nth-child(5) { animation-delay: 0.5s; }
+        .skill-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .skill-card:hover::before {
+            left: 100%;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+            border-color: var(--tea-pink);
+        }
+
+        .skill-card h3 {
+            color: var(--golden);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            color: var(--light-silver);
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-list li:hover {
+            color: var(--golden);
+            transform: translateX(5px);
+        }
+
+        .skill-list li::before {
+            content: '▸';
+            color: var(--tea-pink);
+            font-weight: bold;
+        }
+
+        /* Projects Section */
+        .projects {
+            min-height: 100vh;
+            padding: 6rem 4rem;
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.8), rgba(42, 42, 42, 0.8));
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, rgba(212, 165, 165, 0.1), rgba(212, 175, 55, 0.05));
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--golden);
+            transition: all 0.3s ease;
+            position: relative;
+            animation: floatDown 0.8s ease forwards;
+        }
+
+        .project-card:nth-child(1) { animation-delay: 0.1s; }
+        .project-card:nth-child(2) { animation-delay: 0.2s; }
+        .project-card:nth-child(3) { animation-delay: 0.3s; }
+        .project-card:nth-child(4) { animation-delay: 0.4s; }
+        .project-card:nth-child(5) { animation-delay: 0.5s; }
+        .project-card:nth-child(6) { animation-delay: 0.6s; }
+        .project-card:nth-child(7) { animation-delay: 0.7s; }
+        .project-card:nth-child(8) { animation-delay: 0.8s; }
+
+        .project-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(212, 175, 55, 0.25);
+            border-color: var(--tea-pink);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, var(--golden), var(--tea-pink));
+            padding: 2rem;
+            color: var(--dark-bg);
+        }
+
+        .project-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-body {
+            padding: 2rem;
+        }
+
+        .project-body p {
+            color: var(--light-silver);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tag {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--golden);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid var(--golden);
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            background: rgba(212, 175, 55, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Experience Section */
+        .experience {
+            min-height: 120vh;
+            padding: 6rem 4rem;
+            background: linear-gradient(135deg, rgba(42, 42, 42, 0.8), rgba(26, 26, 26, 0.8));
+        }
+
+        .experience-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: flex-start;
+        }
+
+        .experience-timeline {
+            flex: 1;
+            position: relative;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--golden), var(--tea-pink));
+        }
+
+        .experience-item {
+            margin-bottom: 2.5rem;
+            position: relative;
+            margin-left: 40px;
+            animation: floatDown 0.8s ease forwards;
+        }
+
+        .experience-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--golden);
+            border: 4px solid var(--dark-bg);
+            border-radius: 50%;
+            left: -35px;
+            top: 0;
+            z-index: 10;
+            animation: pulse 2s infinite;
+        }
+
+        .experience-content {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--golden);
+            transition: all 0.3s ease;
+        }
+
+        .experience-content:hover {
+            background: rgba(212, 175, 55, 0.15);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+            transform: translateX(5px);
+        }
+
+        .experience-content h3 {
+            color: var(--golden);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .experience-content .date {
+            color: var(--tea-pink);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-content p {
+            color: var(--light-silver);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .experience-content ul {
+            margin-left: 1rem;
+            margin-top: 0.5rem;
+            color: var(--light-silver);
+            font-size: 0.95rem;
+        }
+
+        .experience-content ul li {
+            margin-bottom: 0.3rem;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            justify-content: flex-start;
+        }
+
+        .gallery-title {
+            font-size: 1.8rem;
+            color: var(--golden);
+            text-align: center;
+            margin-bottom: 2rem;
+            font-family: 'Playfair Display', serif;
+            animation: floatDown 0.8s ease;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            width: 100%;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid var(--golden);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3);
+            height: 350px;
+            animation: floatDown 0.8s ease forwards;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .gallery-item:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(212, 175, 55, 0.4);
+            border-color: var(--tea-pink);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(212, 165, 165, 0.3));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay-text {
+            color: var(--text-light);
+            font-weight: 700;
+            text-align: center;
+            font-size: 1.3rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Contact Section */
+        .contact {
+            min-height: 100vh;
+            padding: 6rem 4rem;
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.8), rgba(42, 42, 42, 0.8));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contact-content {
+            max-width: 600px;
+            text-align: center;
+            animation: floatDown 0.8s ease;
+        }
+
+        .contact-content p {
+            font-size: 1.1rem;
+            color: var(--light-silver);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .contact-item {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--golden);
+            transition: all 0.3s ease;
+            animation: floatDown 0.8s ease forwards;
+        }
+
+        .contact-item:nth-child(1) { animation-delay: 0.2s; }
+        .contact-item:nth-child(2) { animation-delay: 0.4s; }
+
+        .contact-item:hover {
+            background: rgba(212, 175, 55, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+        }
+
+        .contact-item i {
+            color: var(--golden);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item a {
+            color: var(--light-silver);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--golden);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--golden), var(--tea-pink));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-bg);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            animation: floatDown 0.8s ease forwards;
+        }
+
+        .social-link:nth-child(1) { animation-delay: 0.6s; }
+        .social-link:nth-child(2) { animation-delay: 0.7s; }
+        .social-link:nth-child(3) { animation-delay: 0.8s; }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(26, 26, 26, 0.95);
+            border-top: 2px solid var(--golden);
+            padding: 2rem;
+            text-align: center;
+            color: var(--light-silver);
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                flex-direction: column;
+                padding: 4rem 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-image {
+                margin-top: 2rem;
+            }
+
+            .image-wrapper {
+                width: 250px;
+                height: 350px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .experience-timeline::before {
+                left: 0;
+            }
+
+            .experience-item {
+                margin-left: 50px;
+            }
+
+            .experience-dot {
+                left: -35px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item {
+                height: 300px;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            animation: floatDown 0.8s ease forwards;
+        }
+
+        /* Pixel Snow Container */
+        .pixel-snow-container {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            overflow: hidden;
+            contain: layout style paint;
+            top: 0;
+            left: 0;
+        }
+
+        .pixel-snow-container canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            transform: translateZ(0);
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">AYESHA</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="antigravity-container" id="antigravityContainer"></div>
+        <div class="hero-content">
+            <h1>Ayesha Arshad</h1>
+            <p class="subtitle">Software Engineering Student & Full-Stack Developer</p>
+            <p class="description">Passionate about building scalable backend systems, full-stack applications, and AI-driven solutions. Specialized in React, Node.js, Python, and Firebase.</p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="image-wrapper">
+                <img src="pic.jpg" alt="Ayesha Arshad">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Software Engineering Student at Bahria University</h3>
+                <p>I'm a passionate software engineer with a strong foundation in full-stack development, backend systems, and AI integration. Currently pursuing my BSE in Software Engineering at Bahria University Islamabad with a CGPA of 3.4.</p>
+                <p>My expertise spans across multiple technologies and frameworks, with a particular focus on creating robust backend solutions and scalable applications. I'm proficient in both frontend and backend development, with hands-on experience in database design, API development, and cloud services.</p>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <strong>📍 Location</strong>
+                        Rawalpindi, Pakistan
+                    </div>
+                    <div class="info-item">
+                        <strong>🎓 Education</strong>
+                        BSE Software Engineering
+                    </div>
+                    <div class="info-item">
+                        <strong>📧 Email</strong>
+                        xiiaayeshaarshad@email.com
+                    </div>
+                    <div class="info-item">
+                        <strong>🎯 Focus</strong>
+                        Backend & Full-Stack
+                    </div>
+                </div>
+            </div>
+            <div class="about-text">
+                <h3>Technical Expertise</h3>
+                <p><strong style="color: var(--golden);">Languages:</strong> JavaScript, Python, Java, C++, C#, Dart</p>
+                <p><strong style="color: var(--golden);">Frontend:</strong> React, Flutter, FlutterFlow, Figma</p>
+                <p><strong style="color: var(--golden);">Backend:</strong> Node.js, Python, Firebase, Supabase</p>
+                <p><strong style="color: var(--golden);">Databases:</strong> MySQL, MongoDB, Firebase Realtime DB</p>
+                <p><strong style="color: var(--golden);">Tools & Platforms:</strong> Docker, VS Code, IntelliJ, Eclipse, Jira, JMeter</p>
+                <p><strong style="color: var(--golden);">Testing:</strong> Automated Testing, Manual Testing, Stress Testing</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <h2 class="section-title">Skills & Expertise</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>💻 Programming Languages</h3>
+                <ul class="skill-list">
+                    <li>JavaScript / TypeScript</li>
+                    <li>Python</li>
+                    <li>Java</li>
+                    <li>C++</li>
+                    <li>C#</li>
+                    <li>Dart</li>
+                </ul>
+            </div>
+
+            <div class="skill-card">
+                <h3>🎨 Frontend Development</h3>
+                <ul class="skill-list">
+                    <li>React</li>
+                    <li>Flutter</li>
+                    <li>FlutterFlow</li>
+                    <li>Figma Design</li>
+                    <li>Responsive Design</li>
+                    <li>UI/UX</li>
+                </ul>
+            </div>
+
+            <div class="skill-card">
+                <h3>⚙️ Backend Development</h3>
+                <ul class="skill-list">
+                    <li>Node.js</li>
+                    <li>Express.js</li>
+                    <li>Python Flask/Django</li>
+                    <li>RESTful APIs</li>
+                    <li>Microservices</li>
+                    <li>Authentication & Security</li>
+                </ul>
+            </div>
+
+            <div class="skill-card">
+                <h3>🗄️ Databases & Cloud</h3>
+                <ul class="skill-list">
+                    <li>MySQL</li>
+                    <li>MongoDB</li>
+                    <li>Firebase</li>
+                    <li>Supabase</li>
+                    <li>Docker</li>
+                    <li>Cloud Services</li>
+                </ul>
+            </div>
+
+            <div class="skill-card">
+                <h3>🧪 Testing & QA</h3>
+                <ul class="skill-list">
+                    <li>Automated Testing</li>
+                    <li>Manual Testing</li>
+                    <li>Stress Testing</li>
+                    <li>JMeter</li>
+                    <li>Jira Management</li>
+                    <li>Test Planning</li>
+                </ul>
+            </div>
+
+            <div class="skill-card">
+                <h3>🛠️ Tools & Platforms</h3>
+                <ul class="skill-list">
+                    <li>VS Code</li>
+                    <li>IntelliJ IDEA</li>
+                    <li>Eclipse</li>
+                    <li>Jira</li>
+                    <li>Git & GitHub</li>
+                    <li>Firebase Console</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Music Navigation System</h3>
+                </div>
+                <div class="project-body">
+                    <p>An innovative music streaming application with intelligent navigation and recommendation features.</p>
+                    <div class="project-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">MongoDB</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Clinic Administration System</h3>
+                </div>
+                <div class="project-body">
+                    <p>Complete clinic management solution with patient records, appointments, and billing integration.</p>
+                    <div class="project-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">Firebase</span>
+                        <span class="tag">Python</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Wonderland Toy App</h3>
+                </div>
+                <div class="project-body">
+                    <p>E-commerce mobile application for toy store with cart, checkout, and inventory management.</p>
+                    <div class="project-tags">
+                        <span class="tag">Flutter</span>
+                        <span class="tag">Firebase</span>
+                        <span class="tag">Dart</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Tech Branding Store</h3>
+                </div>
+                <div class="project-body">
+                    <p>Full-stack e-commerce platform for tech merchandise with advanced filtering and search capabilities.</p>
+                    <div class="project-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">MySQL</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>University FYP System</h3>
+                </div>
+                <div class="project-body">
+                    <p>Final Year Project management system for university with submission tracking and evaluation.</p>
+                    <div class="project-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">PostgreSQL</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Fitness Web App</h3>
+                </div>
+                <div class="project-body">
+                    <p>Comprehensive fitness tracking application with workout plans, progress monitoring, and AI recommendations.</p>
+                    <div class="project-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">AI/ML</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Mini-Mind Puzzle Games</h3>
+                </div>
+                <div class="project-body">
+                    <p>Interactive puzzle game collection with leaderboards, achievements, and multiplayer features.</p>
+                    <div class="project-tags">
+                        <span class="tag">Flutter</span>
+                        <span class="tag">Dart</span>
+                        <span class="tag">Firebase</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>Home Services App</h3>
+                </div>
+                <div class="project-body">
+                    <p>On-demand home services platform connecting customers with service providers with real-time tracking.</p>
+                    <div class="project-tags">
+                        <span class="tag">React Native</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">Firebase</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <h2 class="section-title">Professional Experience & Gallery</h2>
+        <div class="experience-container">
+            <!-- Timeline -->
+            <div class="experience-timeline">
+                <div class="experience-item">
+                    <div class="experience-dot"></div>
+                    <div class="experience-content">
+                        <h3>Backend Developer & QA Engineer</h3>
+                        <p class="date">October 2025 - May 2026</p>
+                        <p><strong>Company:</strong> SafeCart Kids AI</p>
+                        <p><strong>Role:</strong> Remote Backend Developer with focus on FlutterFlow integration, Firebase database management, Jira project management, and comprehensive manual system testing.</p>
+                        <p><strong>Responsibilities:</strong></p>
+                        <ul>
+                            <li>Developed and maintained backend systems using Firebase and Supabase</li>
+                            <li>Implemented FlutterFlow UI components with backend integration</li>
+                            <li>Conducted manual and automated testing using Jira and JMeter</li>
+                            <li>Managed project workflows and team coordination via Jira</li>
+                            <li>Performed stress testing and performance optimization</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gallery -->
+            <div class="gallery-section">
+                <h3 class="gallery-title">Work Showcase</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="pic1.png" alt="Project Showcase 1">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-text">Project Work</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="pic2.png" alt="Project Showcase 2">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-text">Development</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-content">
+            <p>I'm always interested in hearing about new projects and opportunities. Feel free to reach out!</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:xiiaayeshaarshad@email.com">xiiaayeshaarshad@email.com</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>Rawalpindi, Pakistan</p>
+                </div>
+            </div>
+            <div class="social-links">
+                <a href="https://github.com/AyeshaYNTHV" target="_blank" class="social-link" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/ayesha-arshad-3b8892291/" target="_blank" class="social-link" title="LinkedIn">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="mailto:xiiaayeshaarshad@email.com" class="social-link" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Ayesha Arshad. All rights reserved.</p>
+        <p>Designed & Developed with <span style="color: var(--tea-pink);">❤</span> | Software Engineer | Full-Stack Developer</p>
+    </footer>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Antigravity Component -->
+    <script>
+        const AntigravityComponent = {
+            init: function(containerId) {
+                const container = document.getElementById(containerId);
+                if (!container) return;
+
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+                const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+                
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setClearColor(0x000000, 0);
+                container.appendChild(renderer.domElement);
+
+                camera.position.z = 50;
+
+                const particleCount = 300;
+                const geometry = new THREE.BufferGeometry();
+                const positions = new Float32Array(particleCount * 3);
+                
+                for (let i = 0; i < particleCount * 3; i += 3) {
+                    positions[i] = (Math.random() - 0.5) * 100;
+                    positions[i + 1] = (Math.random() - 0.5) * 100;
+                    positions[i + 2] = (Math.random() - 0.5) * 100;
+                }
+
+                geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+                const material = new THREE.PointsMaterial({
+                    color: 0xd4af37,
+                    size: 0.5,
+                    sizeAttenuation: true,
+                    transparent: true,
+                    opacity: 0.6
+                });
+
+                const particles = new THREE.Points(geometry, material);
+                scene.add(particles);
+
+                let mouseX = 0;
+                let mouseY = 0;
+
+                document.addEventListener('mousemove', (e) => {
+                    mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+                    mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+                });
+
+                const animate = () => {
+                    requestAnimationFrame(animate);
+
+                    const positions = geometry.attributes.position.array;
+                    for (let i = 0; i < positions.length; i += 3) {
+                        const dx = positions[i] - mouseX * 50;
+                        const dy = positions[i + 1] - mouseY * 50;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < 20) {
+                            const angle = Math.atan2(dy, dx);
+                            positions[i] += Math.cos(angle) * 0.5;
+                            positions[i + 1] += Math.sin(angle) * 0.5;
+                        }
+
+                        positions[i] += (Math.random() - 0.5) * 0.1;
+                        positions[i + 1] += (Math.random() - 0.5) * 0.1;
+
+                        if (Math.abs(positions[i]) > 60) positions[i] *= -1;
+                        if (Math.abs(positions[i + 1]) > 60) positions[i + 1] *= -1;
+                    }
+
+                    geometry.attributes.position.needsUpdate = true;
+                    particles.rotation.x += 0.0001;
+                    particles.rotation.y += 0.0002;
+
+                    renderer.render(scene, camera);
+                };
+
+                window.addEventListener('resize', () => {
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                });
+
+                animate();
+            }
+        };
+
+        // Initialize Antigravity on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            AntigravityComponent.init('antigravityContainer');
+        });
+    </script>
+
+    <!-- Scroll Animations & Dynamic Effects -->
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.skill-card, .project-card, .experience-item, .info-item, .gallery-item, .contact-item').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        // Smooth scroll behavior for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Parallax scroll effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Dynamic element positioning on scroll
+        window.addEventListener('scroll', () => {
+            const elements = document.querySelectorAll('[class*="card"], [class*="item"]');
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const scrollPercent = (window.innerHeight - rect.top) / window.innerHeight;
+                
+                if (scrollPercent > 0 && scrollPercent < 1) {
+                    el.style.opacity = Math.min(1, scrollPercent + 0.3);
+                    el.style.transform = `translateY(${Math.max(0, (1 - scrollPercent) * 30)}px)`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
